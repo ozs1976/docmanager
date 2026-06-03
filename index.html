@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocManager – נהל את המסמכים שלך בקלות</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f1117;
+      color: #e8eaf0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HERO */
+    .hero {
+      width: 100%;
+      max-width: 680px;
+      padding: 60px 24px 40px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: #4f9cf9;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #9aa3b2;
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+
+    /* FEATURES */
+    .features {
+      width: 100%;
+      max-width: 680px;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .features { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.7rem; }
+    }
+
+    .feature-card {
+      background: #1a1d27;
+      border: 1px solid #2a2d3a;
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .feature-card .icon { font-size: 28px; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    .feature-card p  { font-size: 0.82rem; color: #7a849a; line-height: 1.5; }
+
+    /* HOW IT WORKS */
+    .steps {
+      width: 100%;
+      max-width: 680px;
+      padding: 0 24px 50px;
+    }
+
+    .steps h2 {
+      text-align: center;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .step-num {
+      background: #4f9cf9;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text h4 { color: #fff; font-size: 0.95rem; margin-bottom: 4px; }
+    .step-text p  { color: #7a849a; font-size: 0.85rem; line-height: 1.5; }
+
+    /* CTA */
+    .cta-section {
+      width: 100%;
+      max-width: 680px;
+      padding: 0 24px 60px;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #1a2a4a 0%, #1a1d27 100%);
+      border: 1px solid #2d4a7a;
+      border-radius: 16px;
+      padding: 36px 24px;
+    }
+
+    .cta-box .badge {
+      display: inline-block;
+      background: #1a3a5c;
+      color: #4f9cf9;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .cta-box h2 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: #7a849a;
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .btn-join {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #2ca5e0;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-join:hover { background: #1a93ce; transform: translateY(-2px); }
+
+    .btn-join svg { width: 22px; height: 22px; fill: #fff; }
+
+    .note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #4a5568;
+    }
+
+    /* FOOTER */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.75rem;
+      color: #3a4050;
+      border-top: 1px solid #1a1d27;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="logo">📄</div>
+    <h1>נהל מסמכים<br><span>בלחיצת כפתור</span></h1>
+    <p>
+      DocManager סורקת, מנתחת ומארגנת את כל הקבלות,
+      החשבוניות והמסמכים שלך – אוטומטית, עם AI,
+      ישירות לגוגל דרייב.
+    </p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature-card">
+      <div class="icon">📸</div>
+      <h3>סריקה מהירה</h3>
+      <p>צלם מסמך עם הטלפון – האפליקציה תזהה ותסווג אוטומטית</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🤖</div>
+      <h3>ניתוח AI</h3>
+      <p>חילוץ אוטומטי של סכום, תאריך, ספק ופרטי המסמך</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">☁️</div>
+      <h3>שמירה בדרייב</h3>
+      <p>כל המסמכים מאורגנים ומסונכרנים בגוגל דרייב שלך</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps">
+    <h2>איך זה עובד?</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <h4>מייבא את המסמך</h4>
+        <p>צלם, בחר מהגלריה, או קבל קובץ ישירות – כל פורמט נתמך</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <h4>AI מנתח ומסווג</h4>
+        <p>מחלץ אוטומטית סכום, תאריך, ספק, קטגוריה ועוד</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <h4>שמור וחפש בקלות</h4>
+        <p>כל מסמך שמור בגוגל דרייב, מאורגן ומוכן לחיפוש מיידי</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-box">
+      <div class="badge">🧪 גרסת בטא פתוחה</div>
+      <h2>הצטרף לבודקים הראשונים</h2>
+      <p>
+        אנחנו מחפשים בודקים לגרסת הבטא של DocManager.<br>
+        הצטרף, נסה את האפליקציה, ועזור לנו לשפר אותה.
+      </p>
+      <a href="https://t.me/docmanager_beta_bot" class="btn-join" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.018 9.51c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.26 14.4l-2.963-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.559.186z"/>
+        </svg>
+        הצטרף דרך טלגרם
+      </a>
+      <div class="note">ללא עלות · אנדרואיד · עד 5 בודקים בשלב הנוכחי</div>
+    </div>
+  </section>
+
+  <footer>
+    DocManager © 2026 · כל הזכויות שמורות
+  </footer>
+
+</body>
+</html>
