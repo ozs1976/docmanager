@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocManager â ×××¨×× API Keys</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0d0d; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; direction: rtl; }
+
+  /* ââ Nav ââ */
+  .nav { display: flex; justify-content: center; gap: 10px; padding: 18px 20px; background: #111; flex-wrap: wrap; }
+  .nav-btn {
+    padding: 8px 18px; border-radius: 20px; border: 2px solid #333;
+    background: transparent; color: #aaa; cursor: pointer; font-size: 14px; font-weight: 600;
+    transition: all .25s;
+  }
+  .nav-btn:hover { border-color: #555; color: #fff; }
+  .nav-btn.active { color: #fff; }
+
+  /* ââ Main container ââ */
+  .guide { display: none; max-width: 480px; margin: 0 auto; padding: 20px; }
+  .guide.active { display: block; }
+
+  /* ââ Provider header ââ */
+  .provider-header {
+    text-align: center; padding: 30px 20px 20px;
+    border-radius: 16px; margin-bottom: 20px;
+  }
+  .provider-logo { font-size: 52px; margin-bottom: 10px; }
+  .provider-name { font-size: 26px; font-weight: 700; }
+  .provider-sub { font-size: 14px; opacity: .7; margin-top: 6px; }
+  .badge-free { background: #1a3a1a; color: #4ade80; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-top: 10px; }
+  .badge-paid { background: #3a1a1a; color: #f87171; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-top: 10px; }
+
+  /* ââ Steps ââ */
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step {
+    background: #1a1a1a; border-radius: 14px; padding: 18px;
+    border-right: 4px solid var(--accent); opacity: 0;
+    transform: translateY(20px); transition: opacity .4s, transform .4s;
+  }
+  .step.visible { opacity: 1; transform: translateY(0); }
+  .step-num {
+    display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #000; font-weight: 700; font-size: 13px;
+    text-align: center; line-height: 28px; margin-left: 10px; float: right;
+  }
+  .step-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; padding-right: 38px; color: var(--accent); }
+  .step-body { font-size: 13px; line-height: 1.7; color: #ccc; clear: both; }
+
+  /* ââ Mockup screen ââ */
+  .mockup {
+    background: #252525; border-radius: 12px; padding: 16px; margin-top: 12px;
+    border: 1px solid #333; font-size: 12px; position: relative; overflow: hidden;
+  }
+  .mockup-bar { background: #333; border-radius: 4px; padding: 5px 10px; margin-bottom: 12px; font-size: 11px; color: #888; display: flex; align-items: center; gap: 6px; }
+  .mockup-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .mockup-url { flex: 1; background: #444; border-radius: 3px; padding: 2px 8px; font-size: 10px; color: #aaa; }
+  .btn-sim {
+    display: inline-block; padding: 6px 16px; border-radius: 6px; font-size: 12px;
+    font-weight: 700; cursor: default; margin: 4px 2px;
+  }
+  .field-sim { background: #333; border: 1px solid #555; border-radius: 6px; padding: 7px 10px; font-size: 12px; color: #ddd; width: 100%; margin: 4px 0; }
+  .key-preview {
+    background: #111; border: 1px dashed #555; border-radius: 8px; padding: 12px;
+    font-family: monospace; font-size: 11px; color: #4ade80; word-break: break-all; margin-top: 8px;
+  }
+  .quota-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #333; font-size: 12px; }
+  .quota-row:last-child { border-bottom: none; }
+
+  /* ââ Info box ââ */
+  .info-box { background: #1e2a1e; border: 1px solid #2d4a2d; border-radius: 10px; padding: 14px; margin-top: 16px; }
+  .info-box .title { color: #4ade80; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+  .info-box .row { font-size: 12px; color: #bbb; padding: 3px 0; }
+
+  .warn-box { background: #2a1e1e; border: 1px solid #4a2d2d; border-radius: 10px; padding: 14px; margin-top: 16px; }
+  .warn-box .title { color: #f87171; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+  .warn-box .row { font-size: 12px; color: #bbb; padding: 3px 0; }
+
+  /* ââ Progress bar ââ */
+  .progress-wrap { background: #222; border-radius: 10px; height: 4px; margin: 20px 0 10px; }
+  .progress-bar { height: 4px; border-radius: 10px; background: var(--accent); transition: width 1.5s; }
+
+  /* ââ Link ââ */
+  .site-link { display: block; text-align: center; padding: 12px; background: var(--accent-bg); border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 20px; text-decoration: none; }
+
+  /* ââ Colors per provider ââ */
+  .gemini  { --accent: #4285F4; --accent-bg: #0d1f3c; }
+  .groq    { --accent: #F97316; --accent-bg: #2a1600; }
+  .claude  { --accent: #D97757; --accent-bg: #2a1510; }
+  .openai  { --accent: #10B981; --accent-bg: #0d2a1e; }
+  .azure   { --accent: #0078D4; --accent-bg: #001d3a; }
+
+  /* Nav button colors */
+  .nav-btn[data-guide="gemini"].active  { background: #1a2a4a; border-color: #4285F4; color: #4285F4; }
+  .nav-btn[data-guide="groq"].active    { background: #2a1600; border-color: #F97316; color: #F97316; }
+  .nav-btn[data-guide="claude"].active  { background: #2a1510; border-color: #D97757; color: #D97757; }
+  .nav-btn[data-guide="openai"].active  { background: #0d2a1e; border-color: #10B981; color: #10B981; }
+  .nav-btn[data-guide="azure"].active   { background: #001d3a; border-color: #0078D4; color: #0078D4; }
+</style>
+</head>
+<body>
+
+<!-- ââ Navigation ââ -->
+<div class="nav">
+  <button class="nav-btn active" data-guide="gemini">ðµ Gemini</button>
+  <button class="nav-btn" data-guide="groq">â¡ Groq</button>
+  <button class="nav-btn" data-guide="claude">ð  Claude</button>
+  <button class="nav-btn" data-guide="openai">ð¢ OpenAI</button>
+  <button class="nav-btn" data-guide="azure">ð· Microsoft Azure</button>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââ
+     1. GEMINI
+ââââââââââââââââââââââââââââââââââââââââ -->
+<div class="guide gemini active" id="guide-gemini">
+  <div class="provider-header" style="background: linear-gradient(135deg,#0d1f3c,#1a3a6a)">
+    <div class="provider-logo">ðµ</div>
+    <div class="provider-name">Google Gemini</div>
+    <div class="provider-sub">aistudio.google.com/apikey</div>
+    <span class="badge-free">â ××× × ×××××××</span>
+  </div>
+
+  <a class="site-link" href="https://aistudio.google.com/apikey" target="_blank">ð ×¤×ª× ××ª aistudio.google.com/apikey</a>
+
+  <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-gemini"></div></div>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-title">×× ××¡× ×××©××× Google</div>
+      <div class="step-body">×××¥ "Sign in" ××¤×× × ×××× ××ª ××¢×××× × ××××¨ ××ª ××©××× ×-Google ×©××.</div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <span class="mockup-dot" style="background:#f87171"></span>
+          <span class="mockup-dot" style="background:#fbbf24"></span>
+          <span class="mockup-dot" style="background:#4ade80"></span>
+          <span class="mockup-url">aistudio.google.com/apikey</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="color:#4285F4;font-weight:700;font-size:14px">Google AI Studio</span>
+          <span class="btn-sim" style="background:#4285F4;color:#fff">Sign in</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
+      <div class="step-body">××ª×¤×¨×× ××©×××× ×××¥ "Get API key" â "Create API key" â "Create API key in new project". ×××ª× 5â10 ×©× ×××ª.</div>
+      <div class="mockup">
+        <div style="color:#888;font-size:11px;margin-bottom:8px">ð ×ª×¤×¨×× ×©×××</div>
+        <div style="padding:6px 10px;background:#1a2a4a;border-radius:6px;margin-bottom:8px;font-size:12px;color:#4285F4">ð Get API key</div>
+        <span class="btn-sim" style="background:#4285F4;color:#fff">+ Create API key</span>
+        <div style="margin-top:8px;font-size:11px;color:#888">â¶ Create API key in new project</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-title">××¢×ª×§×ª ×××¤×ª×</div>
+      <div class="step-body">×××¤×ª× ×××¤××¢ ××¤××¨×× ××× â ×××¥ ×¢× ××××§×× ×××¢×ª×§× ××©×××¨ ×××ª×.</div>
+      <div class="key-preview">AIzaSy_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">4</span>
+      <div class="step-title">××××§×ª ×××¡×</div>
+      <div class="step-body">×××¥ "View quota" ××× ××××× ×©××××¡× ×××× ×××ª ×¤×¢×××.</div>
+      <div class="mockup">
+        <div class="quota-row"><span>Gemini 2.0 Flash</span><span style="color:#4ade80">1,500 req/day â</span></div>
+        <div class="quota-row"><span>×××××ª ××§×</span><span style="color:#4ade80">15 req/min</span></div>
+        <div class="quota-row"><span>××¨×××¡ ××©×¨××</span><span style="color:#4ade80">×× × ××¨×©</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="info-box" style="margin-top:20px">
+    <div class="title">â ×¡×××× Gemini</div>
+    <div class="row">â±ï¸ ××× ××§××: ~2 ××§××ª</div>
+    <div class="row">ð° ×¢×××ª: ××× ×</div>
+    <div class="row">ð ×××¡×: 1,500 ××§×©××ª/×××, 15/××§×</div>
+    <div class="row">ð ×ª××× ×-PDF ××ª××× ××ª</div>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââ
+     2. GROQ
+ââââââââââââââââââââââââââââââââââââââââ -->
+<div class="guide groq" id="guide-groq">
+  <div class="provider-header" style="background: linear-gradient(135deg,#1a0a00,#3a1a00)">
+    <div class="provider-logo">â¡</div>
+    <div class="provider-name">Groq</div>
+    <div class="provider-sub">console.groq.com/keys</div>
+    <span class="badge-free">â ××× × ×××××××</span>
+  </div>
+
+  <a class="site-link" href="https://console.groq.com/keys" target="_blank">ð ×¤×ª× ××ª console.groq.com/keys</a>
+
+  <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-groq"></div></div>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-title">××¨×©×× / ×× ××¡×</div>
+      <div class="step-body">×××¥ "Sign Up" (×× ××× ××©×××). × ××ª× ×××ª×××¨ ×¢× Google, GitHub, ×× Email. ×× ×××¨×ª Email â ×××ª ××ª ××ª×××ª ××××× ×©××.</div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <span class="mockup-dot" style="background:#f87171"></span>
+          <span class="mockup-dot" style="background:#fbbf24"></span>
+          <span class="mockup-dot" style="background:#4ade80"></span>
+          <span class="mockup-url">console.groq.com</span>
+        </div>
+        <div style="text-align:center;padding:10px 0">
+          <div style="font-size:20px;margin-bottom:8px">â¡ Groq</div>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ðµ Google</span>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ð GitHub</span>
+          <span class="btn-sim" style="background:#F97316;color:#fff;margin:2px">Sign Up</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
+      <div class="step-body">× ××× ×-"API Keys" ××ª×¤×¨×× ××©×××× â ×××¥ "Create API Key" â ×©×: <strong>DocManager</strong> â "Submit".</div>
+      <div class="mockup">
+        <div style="color:#888;font-size:11px;margin-bottom:8px">ð ×ª×¤×¨×× ×©×××</div>
+        <div style="padding:6px 10px;background:#2a1600;border-radius:6px;margin-bottom:8px;font-size:12px;color:#F97316">ð API Keys</div>
+        <div style="margin-bottom:8px">
+          <div style="font-size:11px;color:#888;margin-bottom:4px">Name</div>
+          <div class="field-sim">DocManager</div>
+        </div>
+        <span class="btn-sim" style="background:#F97316;color:#fff">Submit</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-title">â ï¸ ××¢×ª×§ ××× â ×××¤××¢ ×¤×¢× ×××ª ××××!</div>
+      <div class="step-body">×××¤×ª× ×××¤××¢ ×¤×¢× ×××ª ××××. ×××¥ Copy ××× ××©×××¨ ××¦×.</div>
+      <div class="key-preview">gsk_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">4</span>
+      <div class="step-title">××××§×ª Usage</div>
+      <div class="step-body">×××¥ "Usage" ××ª×¤×¨×× ××©×××× ××××× ×©××××¡× ×¤×¢×××.</div>
+      <div class="mockup">
+        <div class="quota-row"><span>××××¨××ª</span><span style="color:#F97316">6,000 tokens/min â¡</span></div>
+        <div class="quota-row"><span>PDF</span><span style="color:#f87171">×× × ×ª××</span></div>
+        <div class="quota-row"><span>×ª××× ××ª</span><span style="color:#4ade80">× ×ª×× â</span></div>
+        <div class="quota-row"><span>××¨×××¡ ××©×¨××</span><span style="color:#4ade80">×× × ××¨×©</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="info-box" style="margin-top:20px">
+    <div class="title">â ×¡×××× Groq</div>
+    <div class="row">â±ï¸ ××× ××§××: ~3 ××§××ª</div>
+    <div class="row">ð° ×¢×××ª: ××× ×</div>
+    <div class="row">â¡ ×××××¨ ××××ª×¨ â ×¢× 6,000 tokens/××§×</div>
+    <div class="row">â ï¸ ×× ×ª××× ×-PDF â ×¨×§ ×ª××× ××ª</div>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââ
+     3. CLAUDE (Anthropic)
+ââââââââââââââââââââââââââââââââââââââââ -->
+<div class="guide claude" id="guide-claude">
+  <div class="provider-header" style="background: linear-gradient(135deg,#1a0a05,#3a1a10)">
+    <div class="provider-logo">ð </div>
+    <div class="provider-name">Anthropic Claude</div>
+    <div class="provider-sub">console.anthropic.com</div>
+    <span class="badge-paid">â ï¸ ××¨××© $5 ××× ××××</span>
+  </div>
+
+  <a class="site-link" href="https://console.anthropic.com" target="_blank">ð ×¤×ª× ××ª console.anthropic.com</a>
+
+  <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-claude"></div></div>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-title">××¨×©××</div>
+      <div class="step-body">×××¥ "Sign Up" â ×©×, ××××, ×¡××¡×× â ×××ª ××ª ××××× â ×××ª ××¡×¤×¨ ×××¤×× ×-SMS.</div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <span class="mockup-dot" style="background:#f87171"></span>
+          <span class="mockup-dot" style="background:#fbbf24"></span>
+          <span class="mockup-dot" style="background:#4ade80"></span>
+          <span class="mockup-url">console.anthropic.com</span>
+        </div>
+        <div style="padding:8px 0">
+          <div class="field-sim">×©× ×××</div>
+          <div class="field-sim">××ª×××ª ××××</div>
+          <div class="field-sim">â¢â¢â¢â¢â¢â¢â¢â¢</div>
+          <span class="btn-sim" style="background:#D97757;color:#fff;width:100%;text-align:center;display:block">Sign Up</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-title">××¢×× ×ª ×§×¨××××× (××××)</div>
+      <div class="step-body">Settings â Billing â "Add credit" â ×¤×¨×× ××¨×××¡ ××©×¨×× â ×¡××× ××× ××××: <strong>$5</strong>.</div>
+      <div class="mockup">
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <div style="background:#2a1510;border-radius:6px;padding:6px 12px;font-size:11px;color:#D97757">âï¸ Settings</div>
+          <div style="background:#2a1510;border-radius:6px;padding:6px 12px;font-size:11px;color:#D97757">ð³ Billing</div>
+        </div>
+        <div class="field-sim">**** **** **** 4242</div>
+        <div style="display:flex;gap:8px">
+          <div class="field-sim" style="width:50%">MM/YY</div>
+          <div class="field-sim" style="width:50%">CVV</div>
+        </div>
+        <div style="font-size:12px;color:#888;margin:6px 0">×¡×××: $5 (××× ××××)</div>
+        <span class="btn-sim" style="background:#D97757;color:#fff">Purchase</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
+      <div class="step-body">API Keys (××ª×¤×¨×× ×¢××××) â "Create Key" â ×©×: <strong>DocManager</strong> â "Create Key".</div>
+      <div class="mockup">
+        <div style="padding:6px 10px;background:#2a1510;border-radius:6px;margin-bottom:8px;font-size:12px;color:#D97757">ð API Keys</div>
+        <div class="field-sim">DocManager</div>
+        <span class="btn-sim" style="background:#D97757;color:#fff">Create Key</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">4</span>
+      <div class="step-title">â ï¸ ××¢×ª×§ ×××!</div>
+      <div class="step-body">×××¤×ª× ×××¤××¢ ×¤×¢× ×××ª ××××.</div>
+      <div class="key-preview">sk-ant-api03-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...</div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">5</span>
+      <div class="step-title">××××¨×ª ×××××ª ×××¦×××ª</div>
+      <div class="step-body">Settings â Limits â Monthly spend limit: <strong>$10</strong> ××× ××¢×ª ×××××× ×× ×¦×¤××××.</div>
+      <div class="mockup">
+        <div class="quota-row"><span>Monthly spend limit</span><span style="color:#D97757">$10</span></div>
+        <div class="quota-row"><span>×¢×××ª ××××¦×¢×ª ×××¡××</span><span style="color:#4ade80">~$0.001</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="warn-box" style="margin-top:20px">
+    <div class="title">â ï¸ ×¡×××× Claude</div>
+    <div class="row">â±ï¸ ××× ××§××: ~5 ××§××ª</div>
+    <div class="row">ð° ×¢×××ª: ××× ×××× $5</div>
+    <div class="row">ð¡ ×¢×××ª ××××¦×¢×ª ×××¡××: ~$0.001</div>
+    <div class="row">ð ×ª××× ×-PDF ××ª××× ××ª</div>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââ
+     4. OPENAI
+ââââââââââââââââââââââââââââââââââââââââ -->
+<div class="guide openai" id="guide-openai">
+  <div class="provider-header" style="background: linear-gradient(135deg,#041a12,#0a2a1e)">
+    <div class="provider-logo">ð¢</div>
+    <div class="provider-name">OpenAI</div>
+    <div class="provider-sub">platform.openai.com/api-keys</div>
+    <span class="badge-paid">â ï¸ ××¨××© $10 ××× ××××</span>
+  </div>
+
+  <a class="site-link" href="https://platform.openai.com/api-keys" target="_blank">ð ×¤×ª× ××ª platform.openai.com/api-keys</a>
+
+  <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-openai"></div></div>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-title">××¨×©××</div>
+      <div class="step-body">×××¥ "Sign up" â × ××ª× ×¢× Google, Microsoft, ×× Email â ×××ª ××¡×¤×¨ ×××¤×× ×× × ××¨×©.</div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <span class="mockup-dot" style="background:#f87171"></span>
+          <span class="mockup-dot" style="background:#fbbf24"></span>
+          <span class="mockup-dot" style="background:#4ade80"></span>
+          <span class="mockup-url">platform.openai.com</span>
+        </div>
+        <div style="text-align:center;padding:8px">
+          <div style="font-size:16px;font-weight:700;margin-bottom:10px">OpenAI Platform</div>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ðµ Google</span>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ðª Microsoft</span>
+          <span class="btn-sim" style="background:#10B981;color:#fff;margin:2px">Sign up</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-title">××¢×× ×ª ×§×¨××××× (××××)</div>
+      <div class="step-body">Settings (×××× ×©×× ×××) â Billing â "Add payment method" â ××¨×××¡ â "Add to balance" â $10.</div>
+      <div class="mockup">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <div style="background:#0d2a1e;border-radius:6px;padding:6px 12px;font-size:11px;color:#10B981">âï¸ Settings</div>
+          <div style="background:#0d2a1e;border-radius:6px;padding:6px 12px;font-size:11px;color:#10B981">ð³ Billing</div>
+        </div>
+        <div class="field-sim">**** **** **** 4242</div>
+        <div style="font-size:12px;color:#888;margin:6px 0">×¡×××: $10 (××× ××××)</div>
+        <span class="btn-sim" style="background:#10B981;color:#fff">Add to balance</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
+      <div class="step-body">API keys â "+ Create new secret key" â ×©×: <strong>DocManager</strong> â Project: Default â Permissions: All â "Create secret key".</div>
+      <div class="mockup">
+        <div style="padding:6px 10px;background:#0d2a1e;border-radius:6px;margin-bottom:8px;font-size:12px;color:#10B981">ð API keys</div>
+        <div class="field-sim">DocManager</div>
+        <div style="display:flex;gap:6px;margin-bottom:6px">
+          <div class="field-sim" style="width:50%">Default â¾</div>
+          <div class="field-sim" style="width:50%">All â¾</div>
+        </div>
+        <span class="btn-sim" style="background:#10B981;color:#fff">Create secret key</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">4</span>
+      <div class="step-title">â ï¸ ××¢×ª×§ ×××!</div>
+      <div class="step-body">×××¤×ª× ×××¤××¢ ×¤×¢× ×××ª ××××.</div>
+      <div class="key-preview">sk-proj-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...</div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">5</span>
+      <div class="step-title">××××¨×ª ×××××ª ×ª×§×¦××</div>
+      <div class="step-body">Settings â Limits â "Set a monthly budget": <strong>$10</strong> â Save.</div>
+      <div class="mockup">
+        <div class="quota-row"><span>Monthly budget</span><span style="color:#10B981">$10</span></div>
+        <div class="quota-row"><span>×¢×××ª ××××¦×¢×ª ×××¡××</span><span style="color:#4ade80">~$0.002</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="warn-box" style="margin-top:20px">
+    <div class="title">â ï¸ ×¡×××× OpenAI</div>
+    <div class="row">â±ï¸ ××× ××§××: ~5 ××§××ª</div>
+    <div class="row">ð° ×¢×××ª: ××× ×××× $10</div>
+    <div class="row">ð¡ ×¢×××ª ××××¦×¢×ª ×××¡××: ~$0.002</div>
+    <div class="row">ð ×ª××× ×-PDF ××ª××× ××ª</div>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââ
+     5. AZURE
+ââââââââââââââââââââââââââââââââââââââââ -->
+<div class="guide azure" id="guide-azure">
+  <div class="provider-header" style="background: linear-gradient(135deg,#001020,#001d3a)">
+    <div class="provider-logo">ð·</div>
+    <div class="provider-name">Microsoft Azure OpenAI</div>
+    <div class="provider-sub">portal.azure.com</div>
+    <span class="badge-paid">â ï¸ ×× ×× Azure × ××¨×©</span>
+  </div>
+
+  <a class="site-link" href="https://portal.azure.com" target="_blank">ð ×¤×ª× ××ª portal.azure.com</a>
+
+  <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-azure"></div></div>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="step-num">1</span>
+      <div class="step-title">××¦××¨×ª ××©××× Azure</div>
+      <div class="step-body">×¤×ª× azure.microsoft.com/free â "Start free" â ××©××× Microsoft â ×¤×¨×× ××¨×××¡ ××©×¨×× (××××××ª ××××). ×ª×§×× $200 ×§×¨××× ×××××© ×¨××©××!</div>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <span class="mockup-dot" style="background:#f87171"></span>
+          <span class="mockup-dot" style="background:#fbbf24"></span>
+          <span class="mockup-dot" style="background:#4ade80"></span>
+          <span class="mockup-url">azure.microsoft.com/free</span>
+        </div>
+        <div style="text-align:center;padding:8px">
+          <div style="font-size:18px;font-weight:700;color:#0078D4;margin-bottom:8px">Microsoft Azure</div>
+          <div style="font-size:12px;color:#4ade80;margin-bottom:8px">ð $200 ×§×¨××× ××× ×× ×××××© ×¨××©××</div>
+          <span class="btn-sim" style="background:#0078D4;color:#fff">Start free</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">2</span>
+      <div class="step-title">××¦××¨×ª Azure OpenAI Resource</div>
+      <div class="step-body">×-Portal â ××¤×© "Azure OpenAI" â "+ Create" â ×××:</div>
+      <div class="mockup">
+        <div style="font-size:11px;color:#888;margin-bottom:6px">××××¨××ª Resource</div>
+        <div style="font-size:12px;padding:4px 0;color:#ccc">Resource group: <span style="color:#0078D4">DocManager-RG</span></div>
+        <div style="font-size:12px;padding:4px 0;color:#ccc">Region: <span style="color:#0078D4">East US</span></div>
+        <div style="font-size:12px;padding:4px 0;color:#ccc">Name: <span style="color:#0078D4">docmanager-ai</span></div>
+        <div style="font-size:12px;padding:4px 0;color:#ccc">Tier: <span style="color:#0078D4">Standard S0</span></div>
+        <span class="btn-sim" style="background:#0078D4;color:#fff;margin-top:6px">Review + create</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">3</span>
+      <div class="step-title">×¤×¨××¡×ª ××××</div>
+      <div class="step-body">Go to resource â "Explore Azure AI Foundry portal" â Deployments â "+ Deploy model" â ×××¨: <strong>gpt-4o-mini</strong> â Deploy.</div>
+      <div class="mockup">
+        <div style="padding:6px 10px;background:#001d3a;border-radius:6px;margin-bottom:8px;font-size:12px;color:#0078D4">ð¦ Deployments</div>
+        <div style="font-size:12px;color:#888;margin-bottom:6px">×××¨ ××××:</div>
+        <div style="padding:6px;background:#001d3a;border-radius:6px;border:1px solid #0078D4;font-size:12px;color:#fff;margin-bottom:4px">â gpt-4o-mini (×××××¥)</div>
+        <div style="padding:6px;background:#222;border-radius:6px;border:1px solid #333;font-size:12px;color:#888">gpt-4o</div>
+        <span class="btn-sim" style="background:#0078D4;color:#fff;margin-top:8px">Deploy</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">4</span>
+      <div class="step-title">×§×××ª Key ×-Endpoint</div>
+      <div class="step-body">××××¨ ×-Portal â Resource ×©×× â "Keys and Endpoint" ××ª×¤×¨×× ×©××× â ××¢×ª×§ Key 1 ×-Endpoint.</div>
+      <div class="mockup">
+        <div style="font-size:11px;color:#888;margin-bottom:8px">ð Keys and Endpoint</div>
+        <div style="font-size:11px;color:#888;margin-bottom:3px">Key 1:</div>
+        <div class="key-preview" style="margin-bottom:8px">a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4</div>
+        <div style="font-size:11px;color:#888;margin-bottom:3px">Endpoint:</div>
+        <div style="background:#111;border:1px dashed #555;border-radius:8px;padding:8px;font-family:monospace;font-size:10px;color:#60a5fa;word-break:break-all">https://docmanager-ai.openai.azure.com/</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="warn-box" style="margin-top:20px">
+    <div class="title">ð· ×¡×××× Azure</div>
+    <div class="row">â±ï¸ ××× ××§××: ~15 ××§××ª</div>
+    <div class="row">ð° ×¢×××ª: ×× ×× Azure (×-$5/××××©)</div>
+    <div class="row">ð¢ ××× ×××××× â ×××¨××× ××</div>
+    <div class="row">ð ×× ×ª×× ×× ×× ×¢××××× ××ª ××¢× × ×©××</div>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââ
+     Summary table
+ââââââââââââââââââââââââââââââââââââââââ -->
+<div style="max-width:480px;margin:30px auto;padding:0 20px 40px">
+  <div style="background:#1a1a1a;border-radius:14px;padding:20px;font-size:13px">
+    <div style="font-weight:700;font-size:15px;margin-bottom:14px;text-align:center">ð ××©×××× ××××¨×</div>
+    <table style="width:100%;border-collapse:collapse">
+      <tr style="color:#888;font-size:11px;border-bottom:1px solid #333">
+        <th style="padding:6px 4px;text-align:right">×¡×¤×§</th>
+        <th style="padding:6px 4px;text-align:center">×××</th>
+        <th style="padding:6px 4px;text-align:center">×¢×××ª</th>
+      </tr>
+      <tr style="border-bottom:1px solid #222">
+        <td style="padding:8px 4px;color:#4285F4">ðµ Gemini</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">2 ××§'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#4ade80">××× ×</span></td>
+      </tr>
+      <tr style="border-bottom:1px solid #222">
+        <td style="padding:8px 4px;color:#F97316">â¡ Groq</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">3 ××§'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#4ade80">××× ×</span></td>
+      </tr>
+      <tr style="border-bottom:1px solid #222">
+        <td style="padding:8px 4px;color:#D97757">ð  Claude</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">5 ××§'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#f87171">$5+</span></td>
+      </tr>
+      <tr style="border-bottom:1px solid #222">
+        <td style="padding:8px 4px;color:#10B981">ð¢ OpenAI</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">5 ××§'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#f87171">$10+</span></td>
+      </tr>
+    0 <tr>
+        <td style="padding:8px 4px;color:#0078D4">ð· Microsoft Azure</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">15 ××§'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#f87171">×× ××</span></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+  // ââ Navigation ââââââââââââââââââââââââââââââââââââââââââââââ
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const guides  = document.querySelectorAll('.guide');
+
+  function showGuide(key) {
+    const validKeys = ['gemini','groq','claude','openai','azure'];
+    if (!validKeys.includes(key)) key = 'gemini';
+    navBtns.forEach(b => b.classList.remove('active'));
+    guides.forEach(g => g.classList.remove('active'));
+    const btn   = document.querySelector('.nav-btn[data-guide="' + key + '"]');
+    const guide = document.getElementById('guide-' + key);
+    if (btn)   btn.classList.add('active');
+    if (guide) { guide.classList.add('active'); animateSteps(guide, key); }
+    history.replaceState(null, '', '#' + key);
+  }
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => showGuide(btn.dataset.guide));
+  });
+
+  // ââ Animate steps on view ââââââââââââââââââââââââââââââââââââ
+  function animateSteps(guide, key) {
+    const steps = guide.querySelectorAll('.step');
+    const pb    = document.getElementById('pb-' + key);
+    steps.forEach(s => s.classList.remove('visible'));
+    if (pb) pb.style.width = '0%';
+    steps.forEach((step, i) => {
+      setTimeout(() => {
+        step.classList.add('visible');
+        if (pb) pb.style.width = ((i + 1) / steps.length * 100) + '%';
+      }, i * 300);
+    });
+  }
+
+  // ââ Load from URL hash ââââââââââââââââââââââââââââââââââââââââ
+  const hash = location.hash.replace('#', '') || 'gemini';
+  showGuide(hash);
+</script>
+</body>
+</html>
