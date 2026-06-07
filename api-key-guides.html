@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DocManager â ×××¨×× API Keys</title>
+<title>DocManager — מדריך API Keys</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0d0d0d; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; direction: rtl; }
 
-  /* ââ Nav ââ */
+  /* ── Nav ── */
   .nav { display: flex; justify-content: center; gap: 10px; padding: 18px 20px; background: #111; flex-wrap: wrap; }
   .nav-btn {
     padding: 8px 18px; border-radius: 20px; border: 2px solid #333;
@@ -18,11 +18,11 @@
   .nav-btn:hover { border-color: #555; color: #fff; }
   .nav-btn.active { color: #fff; }
 
-  /* ââ Main container ââ */
+  /* ── Main container ── */
   .guide { display: none; max-width: 480px; margin: 0 auto; padding: 20px; }
   .guide.active { display: block; }
 
-  /* ââ Provider header ââ */
+  /* ── Provider header ── */
   .provider-header {
     text-align: center; padding: 30px 20px 20px;
     border-radius: 16px; margin-bottom: 20px;
@@ -33,7 +33,7 @@
   .badge-free { background: #1a3a1a; color: #4ade80; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-top: 10px; }
   .badge-paid { background: #3a1a1a; color: #f87171; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-top: 10px; }
 
-  /* ââ Steps ââ */
+  /* ── Steps ── */
   .steps { display: flex; flex-direction: column; gap: 16px; }
   .step {
     background: #1a1a1a; border-radius: 14px; padding: 18px;
@@ -49,7 +49,7 @@
   .step-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; padding-right: 38px; color: var(--accent); }
   .step-body { font-size: 13px; line-height: 1.7; color: #ccc; clear: both; }
 
-  /* ââ Mockup screen ââ */
+  /* ── Mockup screen ── */
   .mockup {
     background: #252525; border-radius: 12px; padding: 16px; margin-top: 12px;
     border: 1px solid #333; font-size: 12px; position: relative; overflow: hidden;
@@ -69,7 +69,7 @@
   .quota-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #333; font-size: 12px; }
   .quota-row:last-child { border-bottom: none; }
 
-  /* ââ Info box ââ */
+  /* ── Info box ── */
   .info-box { background: #1e2a1e; border: 1px solid #2d4a2d; border-radius: 10px; padding: 14px; margin-top: 16px; }
   .info-box .title { color: #4ade80; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
   .info-box .row { font-size: 12px; color: #bbb; padding: 3px 0; }
@@ -78,14 +78,14 @@
   .warn-box .title { color: #f87171; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
   .warn-box .row { font-size: 12px; color: #bbb; padding: 3px 0; }
 
-  /* ââ Progress bar ââ */
+  /* ── Progress bar ── */
   .progress-wrap { background: #222; border-radius: 10px; height: 4px; margin: 20px 0 10px; }
   .progress-bar { height: 4px; border-radius: 10px; background: var(--accent); transition: width 1.5s; }
 
-  /* ââ Link ââ */
+  /* ── Link ── */
   .site-link { display: block; text-align: center; padding: 12px; background: var(--accent-bg); border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 20px; text-decoration: none; }
 
-  /* ââ Colors per provider ââ */
+  /* ── Colors per provider ── */
   .gemini  { --accent: #4285F4; --accent-bg: #0d1f3c; }
   .groq    { --accent: #F97316; --accent-bg: #2a1600; }
   .claude  { --accent: #D97757; --accent-bg: #2a1510; }
@@ -102,27 +102,27 @@
 </head>
 <body>
 
-<!-- ââ Navigation ââ -->
+<!-- ── Navigation ── -->
 <div class="nav">
-  <button class="nav-btn active" data-guide="gemini">ðµ Gemini</button>
-  <button class="nav-btn" data-guide="groq">â¡ Groq</button>
-  <button class="nav-btn" data-guide="claude">ð  Claude</button>
-  <button class="nav-btn" data-guide="openai">ð¢ OpenAI</button>
-  <button class="nav-btn" data-guide="azure">ð· Microsoft Azure</button>
+  <button class="nav-btn active" data-guide="gemini">🔵 Gemini</button>
+  <button class="nav-btn" data-guide="groq">⚡ Groq</button>
+  <button class="nav-btn" data-guide="claude">🟠 Claude</button>
+  <button class="nav-btn" data-guide="openai">🟢 OpenAI</button>
+  <button class="nav-btn" data-guide="azure">🔷 Microsoft Azure</button>
 </div>
 
-<!-- ââââââââââââââââââââââââââââââââââââââââ
+<!-- ════════════════════════════════════════
      1. GEMINI
-ââââââââââââââââââââââââââââââââââââââââ -->
+════════════════════════════════════════ -->
 <div class="guide gemini active" id="guide-gemini">
   <div class="provider-header" style="background: linear-gradient(135deg,#0d1f3c,#1a3a6a)">
-    <div class="provider-logo">ðµ</div>
+    <div class="provider-logo">🔵</div>
     <div class="provider-name">Google Gemini</div>
     <div class="provider-sub">aistudio.google.com/apikey</div>
-    <span class="badge-free">â ××× × ×××××××</span>
+    <span class="badge-free">✅ חינם לחלוטין</span>
   </div>
 
-  <a class="site-link" href="https://aistudio.google.com/apikey" target="_blank">ð ×¤×ª× ××ª aistudio.google.com/apikey</a>
+  <a class="site-link" href="https://aistudio.google.com/apikey" target="_blank">🔗 פתח את aistudio.google.com/apikey</a>
 
   <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-gemini"></div></div>
 
@@ -130,8 +130,8 @@
 
     <div class="step">
       <span class="step-num">1</span>
-      <div class="step-title">×× ××¡× ×××©××× Google</div>
-      <div class="step-body">×××¥ "Sign in" ××¤×× × ×××× ××ª ××¢×××× × ××××¨ ××ª ××©××× ×-Google ×©××.</div>
+      <div class="step-title">כניסה לחשבון Google</div>
+      <div class="step-body">לחץ "Sign in" בפינה הימנית העליונה ובחר את חשבון ה-Google שלך.</div>
       <div class="mockup">
         <div class="mockup-bar">
           <span class="mockup-dot" style="background:#f87171"></span>
@@ -148,57 +148,57 @@
 
     <div class="step">
       <span class="step-num">2</span>
-      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
-      <div class="step-body">××ª×¤×¨×× ××©×××× ×××¥ "Get API key" â "Create API key" â "Create API key in new project". ×××ª× 5â10 ×©× ×××ª.</div>
+      <div class="step-title">יצירת מפתח</div>
+      <div class="step-body">בתפריט השמאלי לחץ "Get API key" ← "Create API key" ← "Create API key in new project". המתן 5–10 שניות.</div>
       <div class="mockup">
-        <div style="color:#888;font-size:11px;margin-bottom:8px">ð ×ª×¤×¨×× ×©×××</div>
-        <div style="padding:6px 10px;background:#1a2a4a;border-radius:6px;margin-bottom:8px;font-size:12px;color:#4285F4">ð Get API key</div>
+        <div style="color:#888;font-size:11px;margin-bottom:8px">📋 תפריט שמאל</div>
+        <div style="padding:6px 10px;background:#1a2a4a;border-radius:6px;margin-bottom:8px;font-size:12px;color:#4285F4">🔑 Get API key</div>
         <span class="btn-sim" style="background:#4285F4;color:#fff">+ Create API key</span>
-        <div style="margin-top:8px;font-size:11px;color:#888">â¶ Create API key in new project</div>
+        <div style="margin-top:8px;font-size:11px;color:#888">▶ Create API key in new project</div>
       </div>
     </div>
 
     <div class="step">
       <span class="step-num">3</span>
-      <div class="step-title">××¢×ª×§×ª ×××¤×ª×</div>
-      <div class="step-body">×××¤×ª× ×××¤××¢ ××¤××¨×× ××× â ×××¥ ×¢× ××××§×× ×××¢×ª×§× ××©×××¨ ×××ª×.</div>
+      <div class="step-title">העתקת המפתח</div>
+      <div class="step-body">המפתח יופיע בפורמט הבא — לחץ על אייקון ההעתקה ושמור אותו.</div>
       <div class="key-preview">AIzaSy_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div>
     </div>
 
     <div class="step">
       <span class="step-num">4</span>
-      <div class="step-title">××××§×ª ×××¡×</div>
-      <div class="step-body">×××¥ "View quota" ××× ××××× ×©××××¡× ×××× ×××ª ×¤×¢×××.</div>
+      <div class="step-title">בדיקת מכסה</div>
+      <div class="step-body">לחץ "View quota" כדי לוודא שהמכסה החינמית פעילה.</div>
       <div class="mockup">
-        <div class="quota-row"><span>Gemini 2.0 Flash</span><span style="color:#4ade80">1,500 req/day â</span></div>
-        <div class="quota-row"><span>×××××ª ××§×</span><span style="color:#4ade80">15 req/min</span></div>
-        <div class="quota-row"><span>××¨×××¡ ××©×¨××</span><span style="color:#4ade80">×× × ××¨×©</span></div>
+        <div class="quota-row"><span>Gemini 2.0 Flash</span><span style="color:#4ade80">1,500 req/day ✅</span></div>
+        <div class="quota-row"><span>מגבלת דקה</span><span style="color:#4ade80">15 req/min</span></div>
+        <div class="quota-row"><span>כרטיס אשראי</span><span style="color:#4ade80">לא נדרש</span></div>
       </div>
     </div>
 
   </div>
 
   <div class="info-box" style="margin-top:20px">
-    <div class="title">â ×¡×××× Gemini</div>
-    <div class="row">â±ï¸ ××× ××§××: ~2 ××§××ª</div>
-    <div class="row">ð° ×¢×××ª: ××× ×</div>
-    <div class="row">ð ×××¡×: 1,500 ××§×©××ª/×××, 15/××§×</div>
-    <div class="row">ð ×ª××× ×-PDF ××ª××× ××ª</div>
+    <div class="title">✅ סיכום Gemini</div>
+    <div class="row">⏱️ זמן הקמה: ~2 דקות</div>
+    <div class="row">💰 עלות: חינם</div>
+    <div class="row">📊 מכסה: 1,500 בקשות/יום, 15/דקה</div>
+    <div class="row">📄 תומך ב-PDF ותמונות</div>
   </div>
 </div>
 
-<!-- ââââââââââââââââââââââââââââââââââââââââ
+<!-- ════════════════════════════════════════
      2. GROQ
-ââââââââââââââââââââââââââââââââââââââââ -->
+════════════════════════════════════════ -->
 <div class="guide groq" id="guide-groq">
   <div class="provider-header" style="background: linear-gradient(135deg,#1a0a00,#3a1a00)">
-    <div class="provider-logo">â¡</div>
+    <div class="provider-logo">⚡</div>
     <div class="provider-name">Groq</div>
     <div class="provider-sub">console.groq.com/keys</div>
-    <span class="badge-free">â ××× × ×××××××</span>
+    <span class="badge-free">✅ חינם לחלוטין</span>
   </div>
 
-  <a class="site-link" href="https://console.groq.com/keys" target="_blank">ð ×¤×ª× ××ª console.groq.com/keys</a>
+  <a class="site-link" href="https://console.groq.com/keys" target="_blank">🔗 פתח את console.groq.com/keys</a>
 
   <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-groq"></div></div>
 
@@ -206,8 +206,8 @@
 
     <div class="step">
       <span class="step-num">1</span>
-      <div class="step-title">××¨×©×× / ×× ××¡×</div>
-      <div class="step-body">×××¥ "Sign Up" (×× ××× ××©×××). × ××ª× ×××ª×××¨ ×¢× Google, GitHub, ×× Email. ×× ×××¨×ª Email â ×××ª ××ª ××ª×××ª ××××× ×©××.</div>
+      <div class="step-title">הרשמה / כניסה</div>
+      <div class="step-body">לחץ "Sign Up" (אם אין חשבון). ניתן להתחבר עם Google, GitHub, או Email. אם בחרת Email — אמת את כתובת המייל שלך.</div>
       <div class="mockup">
         <div class="mockup-bar">
           <span class="mockup-dot" style="background:#f87171"></span>
@@ -216,9 +216,9 @@
           <span class="mockup-url">console.groq.com</span>
         </div>
         <div style="text-align:center;padding:10px 0">
-          <div style="font-size:20px;margin-bottom:8px">â¡ Groq</div>
-          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ðµ Google</span>
-          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ð GitHub</span>
+          <div style="font-size:20px;margin-bottom:8px">⚡ Groq</div>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">🔵 Google</span>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">🐙 GitHub</span>
           <span class="btn-sim" style="background:#F97316;color:#fff;margin:2px">Sign Up</span>
         </div>
       </div>
@@ -226,11 +226,11 @@
 
     <div class="step">
       <span class="step-num">2</span>
-      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
-      <div class="step-body">× ××× ×-"API Keys" ××ª×¤×¨×× ××©×××× â ×××¥ "Create API Key" â ×©×: <strong>DocManager</strong> â "Submit".</div>
+      <div class="step-title">יצירת מפתח</div>
+      <div class="step-body">נווט ל-"API Keys" בתפריט השמאלי ← לחץ "Create API Key" ← שם: <strong>DocManager</strong> ← "Submit".</div>
       <div class="mockup">
-        <div style="color:#888;font-size:11px;margin-bottom:8px">ð ×ª×¤×¨×× ×©×××</div>
-        <div style="padding:6px 10px;background:#2a1600;border-radius:6px;margin-bottom:8px;font-size:12px;color:#F97316">ð API Keys</div>
+        <div style="color:#888;font-size:11px;margin-bottom:8px">📋 תפריט שמאל</div>
+        <div style="padding:6px 10px;background:#2a1600;border-radius:6px;margin-bottom:8px;font-size:12px;color:#F97316">🔑 API Keys</div>
         <div style="margin-bottom:8px">
           <div style="font-size:11px;color:#888;margin-bottom:4px">Name</div>
           <div class="field-sim">DocManager</div>
@@ -241,46 +241,46 @@
 
     <div class="step">
       <span class="step-num">3</span>
-      <div class="step-title">â ï¸ ××¢×ª×§ ××× â ×××¤××¢ ×¤×¢× ×××ª ××××!</div>
-      <div class="step-body">×××¤×ª× ×××¤××¢ ×¤×¢× ×××ª ××××. ×××¥ Copy ××× ××©×××¨ ××¦×.</div>
+      <div class="step-title">⚠️ העתק מיד — מופיע פעם אחת בלבד!</div>
+      <div class="step-body">המפתח יופיע פעם אחת בלבד. לחץ Copy מיד ושמור בצד.</div>
       <div class="key-preview">gsk_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div>
     </div>
 
     <div class="step">
       <span class="step-num">4</span>
-      <div class="step-title">××××§×ª Usage</div>
-      <div class="step-body">×××¥ "Usage" ××ª×¤×¨×× ××©×××× ××××× ×©××××¡× ×¤×¢×××.</div>
+      <div class="step-title">בדיקת Usage</div>
+      <div class="step-body">לחץ "Usage" בתפריט השמאלי לוודא שהמכסה פעילה.</div>
       <div class="mockup">
-        <div class="quota-row"><span>××××¨××ª</span><span style="color:#F97316">6,000 tokens/min â¡</span></div>
-        <div class="quota-row"><span>PDF</span><span style="color:#f87171">×× × ×ª××</span></div>
-        <div class="quota-row"><span>×ª××× ××ª</span><span style="color:#4ade80">× ×ª×× â</span></div>
-        <div class="quota-row"><span>××¨×××¡ ××©×¨××</span><span style="color:#4ade80">×× × ××¨×©</span></div>
+        <div class="quota-row"><span>מהירות</span><span style="color:#F97316">6,000 tokens/min ⚡</span></div>
+        <div class="quota-row"><span>PDF</span><span style="color:#f87171">לא נתמך</span></div>
+        <div class="quota-row"><span>תמונות</span><span style="color:#4ade80">נתמך ✅</span></div>
+        <div class="quota-row"><span>כרטיס אשראי</span><span style="color:#4ade80">לא נדרש</span></div>
       </div>
     </div>
 
   </div>
 
   <div class="info-box" style="margin-top:20px">
-    <div class="title">â ×¡×××× Groq</div>
-    <div class="row">â±ï¸ ××× ××§××: ~3 ××§××ª</div>
-    <div class="row">ð° ×¢×××ª: ××× ×</div>
-    <div class="row">â¡ ×××××¨ ××××ª×¨ â ×¢× 6,000 tokens/××§×</div>
-    <div class="row">â ï¸ ×× ×ª××× ×-PDF â ×¨×§ ×ª××× ××ª</div>
+    <div class="title">✅ סיכום Groq</div>
+    <div class="row">⏱️ זמן הקמה: ~3 דקות</div>
+    <div class="row">💰 עלות: חינם</div>
+    <div class="row">⚡ המהיר ביותר — עד 6,000 tokens/דקה</div>
+    <div class="row">⚠️ לא תומך ב-PDF — רק תמונות</div>
   </div>
 </div>
 
-<!-- ââââââââââââââââââââââââââââââââââââââââ
+<!-- ════════════════════════════════════════
      3. CLAUDE (Anthropic)
-ââââââââââââââââââââââââââââââââââââââââ -->
+════════════════════════════════════════ -->
 <div class="guide claude" id="guide-claude">
   <div class="provider-header" style="background: linear-gradient(135deg,#1a0a05,#3a1a10)">
-    <div class="provider-logo">ð </div>
+    <div class="provider-logo">🟠</div>
     <div class="provider-name">Anthropic Claude</div>
     <div class="provider-sub">console.anthropic.com</div>
-    <span class="badge-paid">â ï¸ ××¨××© $5 ××× ××××</span>
+    <span class="badge-paid">⚠️ דרוש $5 מינימום</span>
   </div>
 
-  <a class="site-link" href="https://console.anthropic.com" target="_blank">ð ×¤×ª× ××ª console.anthropic.com</a>
+  <a class="site-link" href="https://console.anthropic.com" target="_blank">🔗 פתח את console.anthropic.com</a>
 
   <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-claude"></div></div>
 
@@ -288,8 +288,8 @@
 
     <div class="step">
       <span class="step-num">1</span>
-      <div class="step-title">××¨×©××</div>
-      <div class="step-body">×××¥ "Sign Up" â ×©×, ××××, ×¡××¡×× â ×××ª ××ª ××××× â ×××ª ××¡×¤×¨ ×××¤×× ×-SMS.</div>
+      <div class="step-title">הרשמה</div>
+      <div class="step-body">לחץ "Sign Up" ← שם, מייל, סיסמה ← אמת את המייל ← אמת מספר טלפון ב-SMS.</div>
       <div class="mockup">
         <div class="mockup-bar">
           <span class="mockup-dot" style="background:#f87171"></span>
@@ -298,9 +298,9 @@
           <span class="mockup-url">console.anthropic.com</span>
         </div>
         <div style="padding:8px 0">
-          <div class="field-sim">×©× ×××</div>
-          <div class="field-sim">××ª×××ª ××××</div>
-          <div class="field-sim">â¢â¢â¢â¢â¢â¢â¢â¢</div>
+          <div class="field-sim">שם מלא</div>
+          <div class="field-sim">כתובת מייל</div>
+          <div class="field-sim">••••••••</div>
           <span class="btn-sim" style="background:#D97757;color:#fff;width:100%;text-align:center;display:block">Sign Up</span>
         </div>
       </div>
@@ -308,29 +308,29 @@
 
     <div class="step">
       <span class="step-num">2</span>
-      <div class="step-title">××¢×× ×ª ×§×¨××××× (××××)</div>
-      <div class="step-body">Settings â Billing â "Add credit" â ×¤×¨×× ××¨×××¡ ××©×¨×× â ×¡××× ××× ××××: <strong>$5</strong>.</div>
+      <div class="step-title">טעינת קרדיטים (חובה)</div>
+      <div class="step-body">Settings ← Billing ← "Add credit" ← פרטי כרטיס אשראי ← סכום מינימלי: <strong>$5</strong>.</div>
       <div class="mockup">
         <div style="display:flex;gap:8px;margin-bottom:10px">
-          <div style="background:#2a1510;border-radius:6px;padding:6px 12px;font-size:11px;color:#D97757">âï¸ Settings</div>
-          <div style="background:#2a1510;border-radius:6px;padding:6px 12px;font-size:11px;color:#D97757">ð³ Billing</div>
+          <div style="background:#2a1510;border-radius:6px;padding:6px 12px;font-size:11px;color:#D97757">⚙️ Settings</div>
+          <div style="background:#2a1510;border-radius:6px;padding:6px 12px;font-size:11px;color:#D97757">💳 Billing</div>
         </div>
         <div class="field-sim">**** **** **** 4242</div>
         <div style="display:flex;gap:8px">
           <div class="field-sim" style="width:50%">MM/YY</div>
           <div class="field-sim" style="width:50%">CVV</div>
         </div>
-        <div style="font-size:12px;color:#888;margin:6px 0">×¡×××: $5 (××× ××××)</div>
+        <div style="font-size:12px;color:#888;margin:6px 0">סכום: $5 (מינימום)</div>
         <span class="btn-sim" style="background:#D97757;color:#fff">Purchase</span>
       </div>
     </div>
 
     <div class="step">
       <span class="step-num">3</span>
-      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
-      <div class="step-body">API Keys (××ª×¤×¨×× ×¢××××) â "Create Key" â ×©×: <strong>DocManager</strong> â "Create Key".</div>
+      <div class="step-title">יצירת מפתח</div>
+      <div class="step-body">API Keys (בתפריט עליון) ← "Create Key" ← שם: <strong>DocManager</strong> ← "Create Key".</div>
       <div class="mockup">
-        <div style="padding:6px 10px;background:#2a1510;border-radius:6px;margin-bottom:8px;font-size:12px;color:#D97757">ð API Keys</div>
+        <div style="padding:6px 10px;background:#2a1510;border-radius:6px;margin-bottom:8px;font-size:12px;color:#D97757">🔑 API Keys</div>
         <div class="field-sim">DocManager</div>
         <span class="btn-sim" style="background:#D97757;color:#fff">Create Key</span>
       </div>
@@ -338,44 +338,44 @@
 
     <div class="step">
       <span class="step-num">4</span>
-      <div class="step-title">â ï¸ ××¢×ª×§ ×××!</div>
-      <div class="step-body">×××¤×ª× ×××¤××¢ ×¤×¢× ×××ª ××××.</div>
+      <div class="step-title">⚠️ העתק מיד!</div>
+      <div class="step-body">המפתח מופיע פעם אחת בלבד.</div>
       <div class="key-preview">sk-ant-api03-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...</div>
     </div>
 
     <div class="step">
       <span class="step-num">5</span>
-      <div class="step-title">××××¨×ª ×××××ª ×××¦×××ª</div>
-      <div class="step-body">Settings â Limits â Monthly spend limit: <strong>$10</strong> ××× ××¢×ª ×××××× ×× ×¦×¤××××.</div>
+      <div class="step-title">הגדרת מגבלת הוצאות</div>
+      <div class="step-body">Settings ← Limits ← Monthly spend limit: <strong>$10</strong> למניעת חיובים לא צפויים.</div>
       <div class="mockup">
         <div class="quota-row"><span>Monthly spend limit</span><span style="color:#D97757">$10</span></div>
-        <div class="quota-row"><span>×¢×××ª ××××¦×¢×ª ×××¡××</span><span style="color:#4ade80">~$0.001</span></div>
+        <div class="quota-row"><span>עלות ממוצעת למסמך</span><span style="color:#4ade80">~$0.001</span></div>
       </div>
     </div>
 
   </div>
 
   <div class="warn-box" style="margin-top:20px">
-    <div class="title">â ï¸ ×¡×××× Claude</div>
-    <div class="row">â±ï¸ ××× ××§××: ~5 ××§××ª</div>
-    <div class="row">ð° ×¢×××ª: ××× ×××× $5</div>
-    <div class="row">ð¡ ×¢×××ª ××××¦×¢×ª ×××¡××: ~$0.001</div>
-    <div class="row">ð ×ª××× ×-PDF ××ª××× ××ª</div>
+    <div class="title">⚠️ סיכום Claude</div>
+    <div class="row">⏱️ זמן הקמה: ~5 דקות</div>
+    <div class="row">💰 עלות: מינימום $5</div>
+    <div class="row">💡 עלות ממוצעת למסמך: ~$0.001</div>
+    <div class="row">📄 תומך ב-PDF ותמונות</div>
   </div>
 </div>
 
-<!-- ââââââââââââââââââââââââââââââââââââââââ
+<!-- ════════════════════════════════════════
      4. OPENAI
-ââââââââââââââââââââââââââââââââââââââââ -->
+════════════════════════════════════════ -->
 <div class="guide openai" id="guide-openai">
   <div class="provider-header" style="background: linear-gradient(135deg,#041a12,#0a2a1e)">
-    <div class="provider-logo">ð¢</div>
+    <div class="provider-logo">🟢</div>
     <div class="provider-name">OpenAI</div>
     <div class="provider-sub">platform.openai.com/api-keys</div>
-    <span class="badge-paid">â ï¸ ××¨××© $10 ××× ××××</span>
+    <span class="badge-paid">⚠️ דרוש $10 מינימום</span>
   </div>
 
-  <a class="site-link" href="https://platform.openai.com/api-keys" target="_blank">ð ×¤×ª× ××ª platform.openai.com/api-keys</a>
+  <a class="site-link" href="https://platform.openai.com/api-keys" target="_blank">🔗 פתח את platform.openai.com/api-keys</a>
 
   <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-openai"></div></div>
 
@@ -383,8 +383,8 @@
 
     <div class="step">
       <span class="step-num">1</span>
-      <div class="step-title">××¨×©××</div>
-      <div class="step-body">×××¥ "Sign up" â × ××ª× ×¢× Google, Microsoft, ×× Email â ×××ª ××¡×¤×¨ ×××¤×× ×× × ××¨×©.</div>
+      <div class="step-title">הרשמה</div>
+      <div class="step-body">לחץ "Sign up" ← ניתן עם Google, Microsoft, או Email ← אמת מספר טלפון אם נדרש.</div>
       <div class="mockup">
         <div class="mockup-bar">
           <span class="mockup-dot" style="background:#f87171"></span>
@@ -394,8 +394,8 @@
         </div>
         <div style="text-align:center;padding:8px">
           <div style="font-size:16px;font-weight:700;margin-bottom:10px">OpenAI Platform</div>
-          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ðµ Google</span>
-          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">ðª Microsoft</span>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">🔵 Google</span>
+          <span class="btn-sim" style="background:#333;color:#fff;margin:2px">🪟 Microsoft</span>
           <span class="btn-sim" style="background:#10B981;color:#fff;margin:2px">Sign up</span>
         </div>
       </div>
@@ -403,29 +403,29 @@
 
     <div class="step">
       <span class="step-num">2</span>
-      <div class="step-title">××¢×× ×ª ×§×¨××××× (××××)</div>
-      <div class="step-body">Settings (×××× ×©×× ×××) â Billing â "Add payment method" â ××¨×××¡ â "Add to balance" â $10.</div>
+      <div class="step-title">טעינת קרדיטים (חובה)</div>
+      <div class="step-body">Settings (גלגל שיניים) ← Billing ← "Add payment method" ← כרטיס ← "Add to balance" ← $10.</div>
       <div class="mockup">
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-          <div style="background:#0d2a1e;border-radius:6px;padding:6px 12px;font-size:11px;color:#10B981">âï¸ Settings</div>
-          <div style="background:#0d2a1e;border-radius:6px;padding:6px 12px;font-size:11px;color:#10B981">ð³ Billing</div>
+          <div style="background:#0d2a1e;border-radius:6px;padding:6px 12px;font-size:11px;color:#10B981">⚙️ Settings</div>
+          <div style="background:#0d2a1e;border-radius:6px;padding:6px 12px;font-size:11px;color:#10B981">💳 Billing</div>
         </div>
         <div class="field-sim">**** **** **** 4242</div>
-        <div style="font-size:12px;color:#888;margin:6px 0">×¡×××: $10 (××× ××××)</div>
+        <div style="font-size:12px;color:#888;margin:6px 0">סכום: $10 (מינימום)</div>
         <span class="btn-sim" style="background:#10B981;color:#fff">Add to balance</span>
       </div>
     </div>
 
     <div class="step">
       <span class="step-num">3</span>
-      <div class="step-title">××¦××¨×ª ××¤×ª×</div>
-      <div class="step-body">API keys â "+ Create new secret key" â ×©×: <strong>DocManager</strong> â Project: Default â Permissions: All â "Create secret key".</div>
+      <div class="step-title">יצירת מפתח</div>
+      <div class="step-body">API keys ← "+ Create new secret key" ← שם: <strong>DocManager</strong> ← Project: Default ← Permissions: All ← "Create secret key".</div>
       <div class="mockup">
-        <div style="padding:6px 10px;background:#0d2a1e;border-radius:6px;margin-bottom:8px;font-size:12px;color:#10B981">ð API keys</div>
+        <div style="padding:6px 10px;background:#0d2a1e;border-radius:6px;margin-bottom:8px;font-size:12px;color:#10B981">🔑 API keys</div>
         <div class="field-sim">DocManager</div>
         <div style="display:flex;gap:6px;margin-bottom:6px">
-          <div class="field-sim" style="width:50%">Default â¾</div>
-          <div class="field-sim" style="width:50%">All â¾</div>
+          <div class="field-sim" style="width:50%">Default ▾</div>
+          <div class="field-sim" style="width:50%">All ▾</div>
         </div>
         <span class="btn-sim" style="background:#10B981;color:#fff">Create secret key</span>
       </div>
@@ -433,44 +433,44 @@
 
     <div class="step">
       <span class="step-num">4</span>
-      <div class="step-title">â ï¸ ××¢×ª×§ ×××!</div>
-      <div class="step-body">×××¤×ª× ×××¤××¢ ×¤×¢× ×××ª ××××.</div>
+      <div class="step-title">⚠️ העתק מיד!</div>
+      <div class="step-body">המפתח מופיע פעם אחת בלבד.</div>
       <div class="key-preview">sk-proj-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...</div>
     </div>
 
     <div class="step">
       <span class="step-num">5</span>
-      <div class="step-title">××××¨×ª ×××××ª ×ª×§×¦××</div>
-      <div class="step-body">Settings â Limits â "Set a monthly budget": <strong>$10</strong> â Save.</div>
+      <div class="step-title">הגדרת מגבלת תקציב</div>
+      <div class="step-body">Settings ← Limits ← "Set a monthly budget": <strong>$10</strong> ← Save.</div>
       <div class="mockup">
         <div class="quota-row"><span>Monthly budget</span><span style="color:#10B981">$10</span></div>
-        <div class="quota-row"><span>×¢×××ª ××××¦×¢×ª ×××¡××</span><span style="color:#4ade80">~$0.002</span></div>
+        <div class="quota-row"><span>עלות ממוצעת למסמך</span><span style="color:#4ade80">~$0.002</span></div>
       </div>
     </div>
 
   </div>
 
   <div class="warn-box" style="margin-top:20px">
-    <div class="title">â ï¸ ×¡×××× OpenAI</div>
-    <div class="row">â±ï¸ ××× ××§××: ~5 ××§××ª</div>
-    <div class="row">ð° ×¢×××ª: ××× ×××× $10</div>
-    <div class="row">ð¡ ×¢×××ª ××××¦×¢×ª ×××¡××: ~$0.002</div>
-    <div class="row">ð ×ª××× ×-PDF ××ª××× ××ª</div>
+    <div class="title">⚠️ סיכום OpenAI</div>
+    <div class="row">⏱️ זמן הקמה: ~5 דקות</div>
+    <div class="row">💰 עלות: מינימום $10</div>
+    <div class="row">💡 עלות ממוצעת למסמך: ~$0.002</div>
+    <div class="row">📄 תומך ב-PDF ותמונות</div>
   </div>
 </div>
 
-<!-- ââââââââââââââââââââââââââââââââââââââââ
+<!-- ════════════════════════════════════════
      5. AZURE
-ââââââââââââââââââââââââââââââââââââââââ -->
+════════════════════════════════════════ -->
 <div class="guide azure" id="guide-azure">
   <div class="provider-header" style="background: linear-gradient(135deg,#001020,#001d3a)">
-    <div class="provider-logo">ð·</div>
+    <div class="provider-logo">🔷</div>
     <div class="provider-name">Microsoft Azure OpenAI</div>
     <div class="provider-sub">portal.azure.com</div>
-    <span class="badge-paid">â ï¸ ×× ×× Azure × ××¨×©</span>
+    <span class="badge-paid">⚠️ מנוי Azure נדרש</span>
   </div>
 
-  <a class="site-link" href="https://portal.azure.com" target="_blank">ð ×¤×ª× ××ª portal.azure.com</a>
+  <a class="site-link" href="https://portal.azure.com" target="_blank">🔗 פתח את portal.azure.com</a>
 
   <div class="progress-wrap"><div class="progress-bar" style="width:0%" id="pb-azure"></div></div>
 
@@ -478,8 +478,8 @@
 
     <div class="step">
       <span class="step-num">1</span>
-      <div class="step-title">××¦××¨×ª ××©××× Azure</div>
-      <div class="step-body">×¤×ª× azure.microsoft.com/free â "Start free" â ××©××× Microsoft â ×¤×¨×× ××¨×××¡ ××©×¨×× (××××××ª ××××). ×ª×§×× $200 ×§×¨××× ×××××© ×¨××©××!</div>
+      <div class="step-title">יצירת חשבון Azure</div>
+      <div class="step-body">פתח azure.microsoft.com/free ← "Start free" ← חשבון Microsoft ← פרטי כרטיס אשראי (לאימות בלבד). תקבל $200 קרדיט לחודש ראשון!</div>
       <div class="mockup">
         <div class="mockup-bar">
           <span class="mockup-dot" style="background:#f87171"></span>
@@ -489,7 +489,7 @@
         </div>
         <div style="text-align:center;padding:8px">
           <div style="font-size:18px;font-weight:700;color:#0078D4;margin-bottom:8px">Microsoft Azure</div>
-          <div style="font-size:12px;color:#4ade80;margin-bottom:8px">ð $200 ×§×¨××× ××× ×× ×××××© ×¨××©××</div>
+          <div style="font-size:12px;color:#4ade80;margin-bottom:8px">🎁 $200 קרדיט חינמי לחודש ראשון</div>
           <span class="btn-sim" style="background:#0078D4;color:#fff">Start free</span>
         </div>
       </div>
@@ -497,10 +497,10 @@
 
     <div class="step">
       <span class="step-num">2</span>
-      <div class="step-title">××¦××¨×ª Azure OpenAI Resource</div>
-      <div class="step-body">×-Portal â ××¤×© "Azure OpenAI" â "+ Create" â ×××:</div>
+      <div class="step-title">יצירת Azure OpenAI Resource</div>
+      <div class="step-body">ב-Portal ← חפש "Azure OpenAI" ← "+ Create" ← מלא:</div>
       <div class="mockup">
-        <div style="font-size:11px;color:#888;margin-bottom:6px">××××¨××ª Resource</div>
+        <div style="font-size:11px;color:#888;margin-bottom:6px">הגדרות Resource</div>
         <div style="font-size:12px;padding:4px 0;color:#ccc">Resource group: <span style="color:#0078D4">DocManager-RG</span></div>
         <div style="font-size:12px;padding:4px 0;color:#ccc">Region: <span style="color:#0078D4">East US</span></div>
         <div style="font-size:12px;padding:4px 0;color:#ccc">Name: <span style="color:#0078D4">docmanager-ai</span></div>
@@ -511,12 +511,12 @@
 
     <div class="step">
       <span class="step-num">3</span>
-      <div class="step-title">×¤×¨××¡×ª ××××</div>
-      <div class="step-body">Go to resource â "Explore Azure AI Foundry portal" â Deployments â "+ Deploy model" â ×××¨: <strong>gpt-4o-mini</strong> â Deploy.</div>
+      <div class="step-title">פריסת מודל</div>
+      <div class="step-body">Go to resource ← "Explore Azure AI Foundry portal" ← Deployments ← "+ Deploy model" ← בחר: <strong>gpt-4o-mini</strong> ← Deploy.</div>
       <div class="mockup">
-        <div style="padding:6px 10px;background:#001d3a;border-radius:6px;margin-bottom:8px;font-size:12px;color:#0078D4">ð¦ Deployments</div>
-        <div style="font-size:12px;color:#888;margin-bottom:6px">×××¨ ××××:</div>
-        <div style="padding:6px;background:#001d3a;border-radius:6px;border:1px solid #0078D4;font-size:12px;color:#fff;margin-bottom:4px">â gpt-4o-mini (×××××¥)</div>
+        <div style="padding:6px 10px;background:#001d3a;border-radius:6px;margin-bottom:8px;font-size:12px;color:#0078D4">📦 Deployments</div>
+        <div style="font-size:12px;color:#888;margin-bottom:6px">בחר מודל:</div>
+        <div style="padding:6px;background:#001d3a;border-radius:6px;border:1px solid #0078D4;font-size:12px;color:#fff;margin-bottom:4px">✅ gpt-4o-mini (מומלץ)</div>
         <div style="padding:6px;background:#222;border-radius:6px;border:1px solid #333;font-size:12px;color:#888">gpt-4o</div>
         <span class="btn-sim" style="background:#0078D4;color:#fff;margin-top:8px">Deploy</span>
       </div>
@@ -524,10 +524,10 @@
 
     <div class="step">
       <span class="step-num">4</span>
-      <div class="step-title">×§×××ª Key ×-Endpoint</div>
-      <div class="step-body">××××¨ ×-Portal â Resource ×©×× â "Keys and Endpoint" ××ª×¤×¨×× ×©××× â ××¢×ª×§ Key 1 ×-Endpoint.</div>
+      <div class="step-title">קבלת Key ו-Endpoint</div>
+      <div class="step-body">חזור ל-Portal ← Resource שלך ← "Keys and Endpoint" בתפריט שמאל ← העתק Key 1 ו-Endpoint.</div>
       <div class="mockup">
-        <div style="font-size:11px;color:#888;margin-bottom:8px">ð Keys and Endpoint</div>
+        <div style="font-size:11px;color:#888;margin-bottom:8px">🔑 Keys and Endpoint</div>
         <div style="font-size:11px;color:#888;margin-bottom:3px">Key 1:</div>
         <div class="key-preview" style="margin-bottom:8px">a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4</div>
         <div style="font-size:11px;color:#888;margin-bottom:3px">Endpoint:</div>
@@ -538,57 +538,57 @@
   </div>
 
   <div class="warn-box" style="margin-top:20px">
-    <div class="title">ð· ×¡×××× Azure</div>
-    <div class="row">â±ï¸ ××× ××§××: ~15 ××§××ª</div>
-    <div class="row">ð° ×¢×××ª: ×× ×× Azure (×-$5/××××©)</div>
-    <div class="row">ð¢ ××× ×××××× â ×××¨××× ××</div>
-    <div class="row">ð ×× ×ª×× ×× ×× ×¢××××× ××ª ××¢× × ×©××</div>
+    <div class="title">🔷 סיכום Azure</div>
+    <div class="row">⏱️ זמן הקמה: ~15 דקות</div>
+    <div class="row">💰 עלות: מנוי Azure (מ-$5/חודש)</div>
+    <div class="row">🏢 הכי מאובטח — לארגונים</div>
+    <div class="row">🔒 הנתונים לא עוזבים את הענן שלך</div>
   </div>
 </div>
 
-<!-- ââââââââââââââââââââââââââââââââââââââââ
+<!-- ════════════════════════════════════════
      Summary table
-ââââââââââââââââââââââââââââââââââââââââ -->
+════════════════════════════════════════ -->
 <div style="max-width:480px;margin:30px auto;padding:0 20px 40px">
   <div style="background:#1a1a1a;border-radius:14px;padding:20px;font-size:13px">
-    <div style="font-weight:700;font-size:15px;margin-bottom:14px;text-align:center">ð ××©×××× ××××¨×</div>
+    <div style="font-weight:700;font-size:15px;margin-bottom:14px;text-align:center">📊 השוואה מהירה</div>
     <table style="width:100%;border-collapse:collapse">
       <tr style="color:#888;font-size:11px;border-bottom:1px solid #333">
-        <th style="padding:6px 4px;text-align:right">×¡×¤×§</th>
-        <th style="padding:6px 4px;text-align:center">×××</th>
-        <th style="padding:6px 4px;text-align:center">×¢×××ª</th>
+        <th style="padding:6px 4px;text-align:right">ספק</th>
+        <th style="padding:6px 4px;text-align:center">זמן</th>
+        <th style="padding:6px 4px;text-align:center">עלות</th>
       </tr>
       <tr style="border-bottom:1px solid #222">
-        <td style="padding:8px 4px;color:#4285F4">ðµ Gemini</td>
-        <td style="padding:8px 4px;text-align:center;color:#888">2 ××§'</td>
-        <td style="padding:8px 4px;text-align:center"><span style="color:#4ade80">××× ×</span></td>
+        <td style="padding:8px 4px;color:#4285F4">🔵 Gemini</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">2 דק'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#4ade80">חינם</span></td>
       </tr>
       <tr style="border-bottom:1px solid #222">
-        <td style="padding:8px 4px;color:#F97316">â¡ Groq</td>
-        <td style="padding:8px 4px;text-align:center;color:#888">3 ××§'</td>
-        <td style="padding:8px 4px;text-align:center"><span style="color:#4ade80">××× ×</span></td>
+        <td style="padding:8px 4px;color:#F97316">⚡ Groq</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">3 דק'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#4ade80">חינם</span></td>
       </tr>
       <tr style="border-bottom:1px solid #222">
-        <td style="padding:8px 4px;color:#D97757">ð  Claude</td>
-        <td style="padding:8px 4px;text-align:center;color:#888">5 ××§'</td>
+        <td style="padding:8px 4px;color:#D97757">🟠 Claude</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">5 דק'</td>
         <td style="padding:8px 4px;text-align:center"><span style="color:#f87171">$5+</span></td>
       </tr>
       <tr style="border-bottom:1px solid #222">
-        <td style="padding:8px 4px;color:#10B981">ð¢ OpenAI</td>
-        <td style="padding:8px 4px;text-align:center;color:#888">5 ××§'</td>
+        <td style="padding:8px 4px;color:#10B981">🟢 OpenAI</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">5 דק'</td>
         <td style="padding:8px 4px;text-align:center"><span style="color:#f87171">$10+</span></td>
       </tr>
-    0 <tr>
-        <td style="padding:8px 4px;color:#0078D4">ð· Microsoft Azure</td>
-        <td style="padding:8px 4px;text-align:center;color:#888">15 ××§'</td>
-        <td style="padding:8px 4px;text-align:center"><span style="color:#f87171">×× ××</span></td>
+      <tr>
+        <td style="padding:8px 4px;color:#0078D4">🔷 Microsoft Azure</td>
+        <td style="padding:8px 4px;text-align:center;color:#888">15 דק'</td>
+        <td style="padding:8px 4px;text-align:center"><span style="color:#f87171">מנוי</span></td>
       </tr>
     </table>
   </div>
 </div>
 
 <script>
-  // ââ Navigation ââââââââââââââââââââââââââââââââââââââââââââââ
+  // ── Navigation ──────────────────────────────────────────────
   const navBtns = document.querySelectorAll('.nav-btn');
   const guides  = document.querySelectorAll('.guide');
 
@@ -608,7 +608,7 @@
     btn.addEventListener('click', () => showGuide(btn.dataset.guide));
   });
 
-  // ââ Animate steps on view ââââââââââââââââââââââââââââââââââââ
+  // ── Animate steps on view ────────────────────────────────────
   function animateSteps(guide, key) {
     const steps = guide.querySelectorAll('.step');
     const pb    = document.getElementById('pb-' + key);
@@ -622,7 +622,7 @@
     });
   }
 
-  // ââ Load from URL hash ââââââââââââââââââââââââââââââââââââââââ
+  // ── Load from URL hash ────────────────────────────────────────
   const hash = location.hash.replace('#', '') || 'gemini';
   showGuide(hash);
 </script>
